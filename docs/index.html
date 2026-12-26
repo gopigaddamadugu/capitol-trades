@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capitol Flow</title>
+<meta name="description" content="Stock trades disclosed by members of the U.S. Congress.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Capitol Flow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22%230B1B33%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M90%2034%2034%2066v10h112V66z%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%2284%22%20width%3D%2214%22%20height%3D%2240%22%2F%3E%3Crect%20x%3D%2283%22%20y%3D%2284%22%20width%3D%2214%22%20height%3D%2240%22%2F%3E%3Crect%20x%3D%22122%22%20y%3D%2284%22%20width%3D%2214%22%20height%3D%2240%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22m34%20146%2034-10%2028%206%2050-14%22%20fill%3D%22none%22%20stroke%3D%22%2330D158%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<!-- iOS ignores SVG touch icons, so this one is an embedded PNG. -->
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEt0lEQVR4nOzdvU4UURiH8eNHTBaNBXSIsaLEBhsLr4TeC7AxsbIysdEaeyp7vQALG23kFmihMtB6cIBMNvOfnR3Ox3vOeX4xWxijK/vMe979EO8/fLLvgCF3HSAQByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARx5VXL/e/fz189+a1w7U7fNsnzzfRz+LDpy/+h2te63EsZdFHIu3G4c8Rn4W/Hf9lLSdy78HjbdcYH8Th5/e+jGdPt6f8Yn/74+dv157mJsfIOTKuwRHSUByzs+hrKpEm4pi4XkzXSCKV7xxrrRdr/baugUWk5skR5BwZV/cIqTOOBFn01ZpIbXEEXy+mqy+RenaOSOvFWnfA1bWIVDI5Ep8j46oZIcXHYSqLvgoSKTiOjOvFdEUnUuTOkX29mK7oRaS8yWH2HBlX4ggpKY5Cs+grK5Ey4ihivZiulESs7xwFrRfTlbKImJ4cFZwj44yPEKNxVJ9Fn9lEzMVR2XoxncFEDO0cVa4X0xlcRKxMjqbOkXF2Rkj+OMhikIVEcsbR7HoxXd5E8uwcja8X0+VdRDJMDs6RGbKMkKRxkMUtJU4kURysFwElSyRRHH9PfjmE82jnhYuPb94CiTggEQck4oBEHJCIAxJxQCIOSMQBiW9SC4nJAYk4IBEHJOKARByQiAMScUC67wyY/jmxgJ+AaucPnY3JAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScRRm8Xzhf2wdbLn4+P9WCuBr8Lc+iMXeov/zZ0dnp0enLhoT36QWg24mxFITNzYPNv1tvD6IwxY1JBTfx/nx+cWfCxcBcZiwckhkQRzZ+CA29jYuF0xLQfQRR1LrnhpTRDpTHHGkEe/U8E9YXDSVxNFdkZ14V9JaYgyJJTyVHdNdkYNf/e6SirfJj98lF3O1vDi+/BudvD1xkZX3ItiMK9J/NbtEIl1nCYaE+/+36O5/styLiSPgFdm1cvuhkmZIBLmr85iOI80VudYBlOD5Z3dq+CGRfXmyGEfGV4QGD6BaT42VDMUxsl3m0l3ELQyJQZmfraS5KGeLdK8MDolBeeKw+VZCVMaHxKB0ccQeErGPgHlKGRKDUsSx83HHpR3RV2Mp03taeZ9/BhR3IfUPUveBlLDWGtHdk093/dGYSEo8NVaKGEfwMoKM6LAvVBR9aqwUMY7db7suhO4BiPTVn3EAVTkkBsXaOfpvk86Q7AG4erHr6PJm/ACqe0gMsvWubN4HwP+h/ZdHDX4MILH8cZid0m0G0RcrDv+V9W9ojSykDU7p4kScHN1jv9RH1O0SYaV4480/I/CvCDmGRGn455CQ+IfUkIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5IxAGJOCARByTigEQckIgDEnFAIg5I/wAAAP//0HDkwQAAAAZJREFUAwAijCgq0pCJQwAAAABJRU5ErkJggg==">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Helvetica Neue"', 'system-ui', 'sans-serif'] },
+        colors: {
+          card: '#1C1C1E', raised: '#2C2C2E', line: '#38383A',
+          soft: '#AEAEB2', dim: '#98989F',
+          ios: { blue: '#0A84FF', link: '#4DA3FF', green: '#30D158', red: '#FF6961', amber: '#FFB340', purple: '#CF8CFF' },
+        },
+      },
+    },
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" integrity="sha384-b0GXujLkk9eYYSmcSfoyZbfyElGAQnDyY0skCHSG6w3JgTMFnz11ggrTAr7seu9f" crossorigin="anonymous"></script>
+<style>
+  html { background: #000; -webkit-text-size-adjust: 100%; }
+  body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+  button { touch-action: manipulation; }
+  :focus-visible { outline: 2px solid #0A84FF; outline-offset: 2px; }
+  .safe-x { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+  .bar { background: rgba(0, 0, 0, .78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .tap { transition: background-color .15s, transform .15s; }
+  .tap:active { background-color: #2C2C2E; transform: scale(.985); }
+  .trade { content-visibility: auto; contain-intrinsic-size: auto 190px; }
+  .sheet { transform: translateY(100%); transition: transform .34s cubic-bezier(.32, .72, 0, 1), visibility 0s .34s; visibility: hidden; }
+  .scrim { opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .sheet-open .sheet { transform: none; visibility: visible; transition-delay: 0s; }
+  .sheet-open .scrim { opacity: 1; pointer-events: auto; }
+  .sheet-open { overflow: hidden; }
+  .spin { animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  input[type=search]::-webkit-search-cancel-button { filter: invert(.6); }
+  @media (prefers-reduced-motion: reduce) { *, .sheet { transition-duration: .01ms !important; animation: none !important; } }
+</style>
+</head>
+<body class="min-h-screen bg-black font-sans text-white antialiased">
+
+<header class="bar safe-x sticky top-0 z-20 border-b border-line/60 pb-2" style="padding-top: calc(env(safe-area-inset-top) + .5rem)">
+  <div class="mx-auto max-w-xl">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-[26px] font-bold leading-tight tracking-tight">Capitol Flow</h1>
+        <p id="updated" class="text-[13px] text-dim" role="status">Loading…</p>
+      </div>
+      <button id="refresh" type="button" aria-label="Refresh" class="grid h-11 w-11 place-items-center rounded-full text-ios-link active:bg-raised">
+        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg>
+      </button>
+    </div>
+    <label class="relative mt-2 block">
+      <span class="sr-only">Search by ticker, company or politician</span>
+      <svg viewBox="0 0 24 24" class="pointer-events-none absolute left-2.5 top-2.5 h-[18px] w-[18px] text-dim" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="search" type="search" placeholder="Ticker, company or politician" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"
+        class="h-10 w-full appearance-none rounded-xl bg-card pl-9 pr-3 text-[16px] placeholder-dim outline-none focus:ring-2 focus:ring-ios-blue">
+    </label>
+    <div id="chips" class="no-scrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 py-1" role="group" aria-label="Filters"></div>
+  </div>
+</header>
+
+<main class="safe-x mx-auto max-w-xl pt-3" style="padding-bottom: calc(env(safe-area-inset-bottom) + 5.5rem)">
+  <div id="sample" hidden class="mb-3 rounded-2xl bg-ios-amber/15 px-4 py-3 text-[14px] text-ios-amber">
+    <strong>Sample data.</strong> These lawmakers and trades are invented. Run the updater without --mock to load real filings.
+  </div>
+  <section id="view" aria-live="off"></section>
+</main>
+
+<nav class="bar fixed inset-x-0 bottom-0 z-20 border-t border-line/60" style="padding-bottom: env(safe-area-inset-bottom)" aria-label="Sections">
+  <div id="tabs" class="mx-auto grid max-w-xl grid-cols-4"></div>
+</nav>
+
+<div id="scrim" class="scrim fixed inset-0 z-30 bg-black/60"></div>
+<div id="sheet" class="sheet fixed inset-x-0 bottom-0 z-40 mx-auto flex max-h-[88vh] max-w-xl flex-col rounded-t-[20px] bg-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+  <div id="sheet-top" class="shrink-0 touch-none px-4 pb-2 pt-2">
+    <div class="mx-auto mb-2 h-[5px] w-9 rounded-full bg-[#5A5A5E]"></div>
+    <div class="flex min-h-11 items-center gap-2">
+      <button id="sheet-back" type="button" hidden class="-ml-2 h-11 px-2 text-[17px] text-ios-link">Back</button>
+      <h2 id="sheet-title" class="min-w-0 flex-1 truncate text-[20px] font-bold"></h2>
+      <button id="sheet-close" type="button" class="-mr-2 h-11 px-2 text-[17px] font-semibold text-ios-link">Done</button>
+    </div>
+  </div>
+  <div id="sheet-body" class="overflow-y-auto overscroll-contain px-4" style="padding-bottom: calc(env(safe-area-inset-bottom) + 1.5rem)"></div>
+</div>
+
+<script>
+'use strict';
+
+/* ------------------------------------------------------------------ helpers */
+
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+const RECENT_DAYS = 30;
+const CLUSTER_MIN = 3;
+
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
+const isBuy = t => t.transaction === 'Purchase';
+const sum = (list, pick) => list.reduce((total, item) => total + pick(item), 0);
+const distinct = (list, pick) => new Set(list.map(pick)).size;
+
+function groupBy(list, pick) {
+  const groups = new Map();
+  for (const item of list) {
+    const key = pick(item);
+    if (groups.has(key)) groups.get(key).push(item); else groups.set(key, [item]);
+  }
+  return groups;
+}
+
+function money(value) {
+  const n = Math.abs(value);
+  const short = (x, unit) => `$${x >= 100 ? Math.round(x) : Number(x.toFixed(1))}${unit}`;
+  if (n >= 999.5e6) return short(n / 1e9, 'B');
+  if (n >= 999.5e3) return short(n / 1e6, 'M');
+  if (n >= 1e3) return short(n / 1e3, 'K');
+  return `$${Math.round(n)}`;
+}
+const signedMoney = value => Math.round(value) === 0 ? '$0' : `${value > 0 ? '+' : '−'}${money(value)}`;
+const price = value => value == null ? 'n/a' : value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const percent = value => value == null ? 'n/a' : `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value).toFixed(1)}%`;
+
+// Dates are plain calendar days: parse them as local time so they never shift.
+const localDate = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+function shortDate(iso) {
+  const date = localDate(iso);
+  const options = { month: 'short', day: 'numeric' };
+  if (date.getFullYear() !== new Date().getFullYear()) options.year = 'numeric';
+  return date.toLocaleDateString('en-US', options);
+}
+function relativeTime(iso) {
+  const minutes = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${minutes} min ago`;
+  if (minutes < 1440) return `${plural(Math.round(minutes / 60), 'hour')} ago`;
+  return `${plural(Math.round(minutes / 1440), 'day')} ago`;
+}
+
+/* -------------------------------------------------------------------- state */
+
+const CHIPS = [
+  { id: 'all', label: 'All' },
+  { id: 'buys', label: 'Purchases Only', test: isBuy },
+  { id: 'fresh', label: 'Fresh (≤15d)', test: t => t.lag_days <= 15 },
+  { id: 'big', label: '>$50k', test: t => t.amount_midpoint > 50000 },
+  { id: 'overlap', label: 'Committee Overlap', test: t => t.is_committee_overlap },
+  { id: 'senate', label: 'Senate', test: t => t.chamber === 'Senate', excludes: 'house' },
+  { id: 'house', label: 'House', test: t => t.chamber === 'House', excludes: 'senate' },
+];
+
+const icon = path => `<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+const TABS = [
+  { id: 'feed', label: 'Feed', render: renderFeed, icon: icon('<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/>') },
+  { id: 'tickers', label: 'Tickers', render: renderTickers, icon: icon('<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>') },
+  { id: 'sectors', label: 'Sectors', render: renderSectors, icon: icon('<path d="M4 6h10M4 12h16M4 18h7"/>') },
+  { id: 'lawmakers', label: 'Lawmakers', render: renderLawmakers, icon: icon('<path d="M3 21h18M5 21V11M10 21V11M14 21V11M19 21V11M3 11h18L12 4z"/>') },
+];
+
+const state = {
+  trades: [], notices: [], byId: new Map(), updated: null, loadedAt: 0, error: null, loading: false,
+  tab: 'feed', filters: new Set(), query: '', scroll: {},
+};
+let chart = null;
+let groups = new Map();   // key -> { title, trades } for rows that open a list
+let sheetStack = [];
+let returnFocus = null;
+
+function visibleTrades() {
+  const tests = CHIPS.filter(c => state.filters.has(c.id)).map(c => c.test);
+  const query = state.query.trim().toLowerCase();
+  return state.trades.filter(t => tests.every(test => test(t)) && (!query ||
+    [t.ticker, t.company_name, t.politician].some(field => String(field).toLowerCase().includes(query))));
+}
+
+/* ------------------------------------------------------------- shared pieces */
+
+const TONES = {
+  green: 'bg-ios-green/15 text-ios-green', red: 'bg-ios-red/15 text-ios-red',
+  amber: 'bg-ios-amber/15 text-ios-amber', purple: 'bg-ios-purple/15 text-ios-purple',
+  blue: 'bg-ios-blue/20 text-ios-link', gray: 'bg-raised text-soft',
+};
+const badge = (text, tone = 'gray') =>
+  `<span class="inline-flex items-center whitespace-nowrap rounded-md px-1.5 py-0.5 text-[12px] font-semibold ${TONES[tone]}">${esc(text)}</span>`;
+const partyTone = party => ({ D: 'blue', R: 'red' })[party] || 'purple';
+const partyBadge = t => badge([t.party, t.state_district].filter(Boolean).join('-') + ` · ${t.chamber}`, partyTone(t.party));
+const lagTone = days => days <= 15 ? 'green' : days <= 45 ? 'amber' : 'red';
+const driftClass = value => value == null || value === 0 ? 'text-soft' : value > 0 ? 'text-ios-green' : 'text-ios-red';
+// Live trade ids look like house-<year>-<filing>-<row> or senate-<filing>-<row>.
+function filingUrl(t) {
+  const house = /^house-(\d{4})-(\d+)-\d+$/.exec(t.id);
+  if (house) return `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${house[1]}/${house[2]}.pdf`;
+  const senate = /^senate-([0-9a-f-]{36})-\d+$/.exec(t.id);
+  return senate && `https://efdsearch.senate.gov/search/view/ptr/${senate[1]}/`;
+}
+const heading = (title, note) => `<div class="mb-2 px-1"><h2 class="text-[20px] font-bold">${esc(title)}</h2><p class="text-[13px] text-dim">${esc(note)}</p></div>`;
+const empty = (title, note) => `<div class="px-6 py-20 text-center"><p class="text-[17px] font-semibold">${esc(title)}</p><p class="mt-1 text-[15px] text-dim">${esc(note)}</p></div>`;
+const stat = (label, value, cls = '') => `<div class="min-w-0"><dt class="text-[12px] text-dim">${esc(label)}</dt><dd class="text-[15px] font-semibold ${cls}">${esc(value)}</dd></div>`;
+
+function openable(title, trades) {
+  const key = String(groups.size);
+  groups.set(key, { title, trades });
+  return `data-group="${key}"`;
+}
+
+function tradeCard(t) {
+  return `<li class="trade"><button type="button" data-trade="${esc(t.id)}" class="tap block w-full rounded-2xl bg-card p-4 text-left">
+    <span class="flex items-start justify-between gap-2">
+      <span class="min-w-0"><span class="block truncate text-[16px] font-semibold">${esc(t.politician)}</span>
+        <span class="mt-1 block">${partyBadge(t)}</span></span>
+      ${badge(t.transaction, isBuy(t) ? 'green' : 'red')}
+    </span>
+    <span class="mt-3 flex items-baseline gap-2">
+      <span class="text-[22px] font-bold leading-none tracking-tight">${esc(t.ticker)}</span>
+      <span class="min-w-0 flex-1 truncate text-[14px] text-dim">${esc(t.company_name)}</span>
+      <span class="whitespace-nowrap text-[15px] font-semibold">${esc(t.amount_range)}</span>
+    </span>
+    <span class="mt-2.5 flex flex-wrap gap-1.5">
+      ${badge(t.sector)}${t.asset_type !== 'Stock' && t.asset_type !== t.sector ? badge(t.asset_type) : ''}${badge(t.owner)}
+      ${badge(`${t.lag_days}d lag`, lagTone(t.lag_days))}${t.is_committee_overlap ? badge('Committee Overlap', 'purple') : ''}
+    </span>
+    <span class="mt-3 flex items-center justify-between gap-2 border-t border-line pt-2.5 text-[13px] text-dim">
+      <span>Traded ${esc(shortDate(t.trade_date))} · Filed ${esc(shortDate(t.report_date))}</span>
+      <span class="whitespace-nowrap">Drift <strong class="font-semibold ${driftClass(t.drift_pct)}">${percent(t.drift_pct)}</strong></span>
+    </span>
+  </button></li>`;
+}
+
+/* --------------------------------------------------------------------- tabs */
+
+function renderFeed(trades) {
+  return `<h2 class="sr-only">Trade feed</h2><p class="mb-2 px-1 text-[13px] text-dim">${plural(trades.length, 'trade')}, newest filings first</p>
+    <ul class="space-y-3">${trades.map(tradeCard).join('')}</ul>
+    ${state.notices.length ? `<button type="button" id="notices" class="mt-4 w-full rounded-2xl bg-card px-4 py-3 text-left text-[14px] text-soft active:bg-raised">${plural(state.notices.length, 'filing')} not shown in full <span class="text-ios-link">See which</span></button>` : ''}`;
+}
+
+const showNotices = () => pushSheet('Not shown in full', `<p class="mb-2 text-[14px] text-dim">Scanned paper filings cannot be read automatically. Very large filings show only their biggest trades. Open the official document to see everything.</p>
+  <ul>${state.notices.map(n => `<li class="border-t border-line first:border-t-0"><a href="${esc(n.url)}" target="_blank" rel="noopener" class="flex items-center gap-3 py-3 active:opacity-60">
+    <span class="min-w-0 flex-1"><span class="block truncate text-[16px] font-semibold">${esc(n.politician)}</span>
+      <span class="block text-[13px] text-dim">Filed ${esc(shortDate(n.report_date))} · ${n.kind === 'scanned' ? 'scanned paper' : `${n.shown} of ${n.total.toLocaleString('en-US')} trades shown`}</span></span>
+    <span class="text-[15px] text-ios-link">Open</span></a></li>`).join('')}</ul>`);
+
+function renderTickers(trades) {
+  const cutoff = Date.now() - RECENT_DAYS * DAY;
+  // Bonds share a generic label, so grouping them would invent clusters.
+  const recent = trades.filter(t => t.asset_type !== 'Bond' && localDate(t.report_date) >= cutoff);
+  if (!recent.length) return empty('No recent filings', `Nothing matching was filed in the last ${RECENT_DAYS} days.`);
+
+  const rows = [...groupBy(recent, t => t.ticker)].map(([ticker, list]) => {
+    const buys = list.filter(isBuy), sells = list.filter(t => !isBuy(t));
+    const parties = new Set(list.map(t => t.party));
+    return {
+      ticker, list, company: list[0].company_name, sector: list[0].sector,
+      members: distinct(list, t => t.politician),
+      buyers: distinct(buys, t => t.politician), sellers: distinct(sells, t => t.politician),
+      net: sum(buys, t => t.amount_midpoint) - sum(sells, t => t.amount_midpoint),
+      gross: sum(list, t => t.amount_midpoint),
+      bipartisan: parties.has('D') && parties.has('R'),
+    };
+  }).sort((a, b) => b.members - a.members || b.gross - a.gross);
+
+  return heading('Ticker activity', `Filed in the last ${RECENT_DAYS} days, most lawmakers first`) +
+    `<ul class="space-y-3">${rows.map(r => `<li><button type="button" ${openable(r.ticker, r.list)} class="tap block w-full rounded-2xl bg-card p-4 text-left ${r.bipartisan || r.members >= CLUSTER_MIN ? 'ring-1 ring-inset ring-ios-purple/50' : ''}">
+      <span class="flex items-baseline gap-2"><span class="text-[20px] font-bold tracking-tight">${esc(r.ticker)}</span>
+        <span class="min-w-0 flex-1 truncate text-[14px] text-dim">${esc(r.company)}</span>
+        <span class="text-right text-[17px] font-semibold ${r.net > 0 ? 'text-ios-green' : r.net < 0 ? 'text-ios-red' : ''}">${signedMoney(r.net)} <span class="text-[12px] font-normal text-dim">net</span></span></span>
+      <span class="mt-2 flex flex-wrap gap-1.5">${badge(r.sector)}${r.bipartisan ? badge('Bipartisan', 'purple') : ''}${r.members >= CLUSTER_MIN ? badge(`Cluster of ${r.members}`, 'purple') : ''}</span>
+      <span class="mt-2.5 block text-[14px] text-soft">${plural(r.members, 'lawmaker')}: ${r.buyers} buying, ${r.sellers} selling · ${plural(r.list.length, 'trade')} · ${money(r.gross)} total</span>
+    </button></li>`).join('')}</ul>
+    <p class="px-1 pt-3 text-[13px] text-dim">Dollar figures use the midpoint of each disclosed range. Bipartisan means both Democrats and Republicans traded it. A cluster is ${CLUSTER_MIN} or more lawmakers.</p>`;
+}
+
+function sectorRows(trades) {
+  return [...groupBy(trades, t => t.sector)].map(([sector, list]) => {
+    const buys = sum(list.filter(isBuy), t => t.amount_midpoint);
+    const sells = sum(list.filter(t => !isBuy(t)), t => t.amount_midpoint);
+    return { sector, list, buys, sells, net: buys - sells };
+  }).sort((a, b) => b.net - a.net);
+}
+
+function renderSectors(trades) {
+  const rows = sectorRows(trades);
+  return heading('Sector flow', `Estimated buying and selling, ${plural(trades.length, 'trade')}`) +
+    `<div class="rounded-2xl bg-card p-4">
+      <div class="mb-2 flex gap-4 text-[13px] text-soft">
+        <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-[#FF453A]"></span>← Sold</span>
+        <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-[#30D158]"></span>Bought →</span>
+      </div>
+      <div class="relative" style="height:${rows.length * 34 + 40}px"><canvas id="sector-chart" role="img" aria-label="Bar chart of estimated dollars bought and sold by sector. The same figures are listed below."></canvas></div>
+    </div>
+    <h3 class="mb-2 mt-5 px-1 text-[17px] font-semibold">Ranked by net flow</h3>
+    <ol class="overflow-hidden rounded-2xl bg-card">${rows.map((r, i) => `<li class="${i ? 'border-t border-line' : ''}"><button type="button" ${openable(r.sector, r.list)} class="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-raised">
+      <span class="w-5 text-[15px] tabular-nums text-dim">${i + 1}</span>
+      <span class="min-w-0 flex-1"><span class="block truncate text-[16px] font-semibold">${esc(r.sector)}</span>
+        <span class="block text-[13px] text-dim">${money(r.buys)} bought · ${money(r.sells)} sold · ${plural(r.list.length, 'trade')}</span></span>
+      <span class="text-[16px] font-semibold tabular-nums ${r.net > 0 ? 'text-ios-green' : r.net < 0 ? 'text-ios-red' : ''}">${signedMoney(r.net)}</span>
+    </button></li>`).join('')}</ol>`;
+}
+
+function drawSectorChart(trades) {
+  const canvas = $('sector-chart');
+  if (!canvas) return;
+  if (!window.Chart) {
+    canvas.parentElement.outerHTML = '<p class="py-6 text-center text-[14px] text-dim">The chart could not load. The figures are listed below.</p>';
+    return;
+  }
+  const rows = sectorRows(trades);
+  const font = { family: '-apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif', size: 12 };
+  const reach = Math.max(...rows.map(r => Math.max(r.buys, r.sells)));
+  const series = (label, data, color, hover) => ({
+    label, data, backgroundColor: color, hoverBackgroundColor: hover,
+    borderRadius: 4, maxBarThickness: 18, categoryPercentage: .8, barPercentage: .9,
+  });
+  chart = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: rows.map(r => r.sector),
+      datasets: [
+        series('Bought', rows.map(r => r.buys), '#30D158', '#5BE37D'),
+        series('Sold', rows.map(r => -r.sells), '#FF453A', '#FF7A72'),
+      ],
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      animation: matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 350 },
+      interaction: { mode: 'index', axis: 'y', intersect: false },
+      onClick: (event, items) => { if (items.length) showList(rows[items[0].index].sector, rows[items[0].index].list); },
+      scales: {
+        x: {
+          stacked: true, suggestedMin: -reach, suggestedMax: reach, border: { display: false },
+          grid: { color: c => c.tick.value === 0 ? '#8E8E93' : '#2C2C2E' },
+          ticks: { color: '#98989F', font, maxTicksLimit: 5, maxRotation: 0, callback: v => money(v) },
+        },
+        y: { stacked: true, border: { display: false }, grid: { display: false }, ticks: { color: '#D1D1D6', font, autoSkip: false } },
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#3A3A3C', padding: 10, cornerRadius: 10, boxWidth: 8, boxHeight: 8, boxPadding: 4,
+          callbacks: {
+            label: c => ` ${money(c.raw)} ${c.dataset.label.toLowerCase()}`,
+            footer: items => `${signedMoney(rows[items[0].dataIndex].net)} net`,
+          },
+        },
+      },
+    },
+  });
+}
+
+function splitBar(title, trades, parts) {
+  const counted = parts.map(p => ({ ...p, n: trades.filter(p.test).length })).filter(p => p.n);
+  return `<div><p class="mb-1.5 text-[13px] text-dim">${esc(title)}</p>
+    <div class="flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">${counted.map(p => `<span style="flex:${p.n};background:${p.color}"></span>`).join('')}</div>
+    <p class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-soft">${counted.map(p => `<span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full" style="background:${p.color}"></span>${esc(p.label)} ${p.n} (${Math.round(p.n / trades.length * 100)}%)</span>`).join('')}</p></div>`;
+}
+
+function renderLawmakers(trades) {
+  const rows = [...groupBy(trades, t => t.politician)].map(([name, list]) => ({
+    name, list, first: list[0],
+    volume: sum(list, t => t.amount_midpoint),
+    lag: sum(list, t => t.lag_days) / list.length,
+    late: list.filter(t => t.is_late).length,
+  })).sort((a, b) => b.list.length - a.list.length || b.volume - a.volume);
+
+  return heading('Most active lawmakers', `${plural(rows.length, 'lawmaker')} across ${plural(trades.length, 'trade')}`) +
+    `<div class="mb-3 space-y-4 rounded-2xl bg-card p-4">
+      ${splitBar('Trades by party', trades, [
+        { label: 'Democrat', color: '#0A84FF', test: t => t.party === 'D' },
+        { label: 'Republican', color: '#FF453A', test: t => t.party === 'R' },
+        { label: 'Independent', color: '#BF5AF2', test: t => t.party === 'I' }])}
+      ${splitBar('Trades by chamber', trades, [
+        { label: 'House', color: '#AEAEB2', test: t => t.chamber === 'House' },
+        { label: 'Senate', color: '#636366', test: t => t.chamber === 'Senate' }])}
+    </div>
+    <ol class="space-y-3">${rows.map((r, i) => `<li><button type="button" ${openable(r.name, r.list)} class="tap block w-full rounded-2xl bg-card p-4 text-left">
+      <span class="flex items-center gap-3"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-raised text-[14px] font-bold tabular-nums">${i + 1}</span>
+        <span class="min-w-0 flex-1"><span class="block truncate text-[16px] font-semibold">${esc(r.name)}</span><span class="mt-0.5 block">${partyBadge(r.first)}</span></span></span>
+      <dl class="mt-3 grid grid-cols-3 gap-2 border-t border-line pt-2.5">
+        ${stat('Trades', String(r.list.length))}${stat('Est. volume', money(r.volume))}
+        ${stat('Average lag', `${Math.round(r.lag)} days`, { green: 'text-ios-green', amber: 'text-ios-amber', red: 'text-ios-red' }[lagTone(Math.round(r.lag))])}
+      </dl>
+      ${r.late ? `<p class="mt-2 text-[13px] text-ios-red">${plural(r.late, 'trade')} filed after the 45-day deadline</p>` : ''}
+    </button></li>`).join('')}</ol>`;
+}
+
+/* ------------------------------------------------------------- detail sheet */
+
+function detailHtml(t) {
+  const row = (label, value, cls = '') => `<div class="flex justify-between gap-4 border-t border-line/70 px-4 py-2.5 first:border-t-0"><dt class="shrink-0 text-dim">${esc(label)}</dt><dd class="text-right font-medium ${cls}">${esc(value)}</dd></div>`;
+  const block = (title, rows) => `<h3 class="mb-1.5 mt-5 px-1 text-[13px] font-semibold text-dim">${esc(title)}</h3><dl class="rounded-2xl bg-raised/70 text-[15px]">${rows}</dl>`;
+  const underlying = t.asset_type === 'Option' ? ' (underlying)' : '';
+  return `<p class="text-[15px] text-soft">${esc(t.company_name)}</p>
+    <div class="mt-2 flex flex-wrap gap-1.5">${badge(t.transaction, isBuy(t) ? 'green' : 'red')}${badge(t.sector)}${t.is_committee_overlap ? badge('Committee Overlap', 'purple') : ''}</div>
+    ${block('Lawmaker', row('Name', t.politician) + row('Party', { D: 'Democrat', R: 'Republican' }[t.party] || 'Independent') + row('Seat', [t.chamber, t.state_district].filter(Boolean).join(', ')))}
+    ${block('Trade', row('Asset type', t.asset_type) + row('Amount', t.amount_range) + row('Estimated midpoint', money(t.amount_midpoint)) + row('Owner', t.owner))}
+    ${block('Filing', row('Trade date', shortDate(t.trade_date)) + row('Report date', shortDate(t.report_date)) +
+      row('Filing lag', plural(t.lag_days, 'day'), { green: 'text-ios-green', amber: 'text-ios-amber', red: 'text-ios-red' }[lagTone(t.lag_days)]) +
+      row('45-day deadline', t.is_late ? 'Missed' : 'Met', t.is_late ? 'text-ios-red' : 'text-ios-green'))}
+    ${block('Price' + underlying, row('At trade', price(t.price_at_trade)) + row('At report', price(t.price_at_report)) + row('Drift before disclosure', percent(t.drift_pct), driftClass(t.drift_pct)))}
+    <h3 class="mb-1.5 mt-5 px-1 text-[13px] font-semibold text-dim">Committees</h3>
+    ${t.committees.length ? `<ul class="rounded-2xl bg-raised/70 text-[15px]">${t.committees.map(c => `<li class="border-t border-line/70 px-4 py-2.5 first:border-t-0">${esc(c)}</li>`).join('')}</ul>` : '<p class="px-1 text-[15px] text-dim">No committee data available.</p>'}
+    ${t.is_committee_overlap ? `<p class="mt-2 px-1 text-[13px] text-ios-purple">At least one of these committees oversees the ${esc(t.sector)} sector.</p>` : ''}
+    ${filingUrl(t) ? `<a href="${esc(filingUrl(t))}" target="_blank" rel="noopener" class="mt-5 block rounded-2xl bg-raised py-3 text-center text-[16px] font-semibold text-ios-link active:opacity-60">View official filing</a>
+      ${t.chamber === 'Senate' ? '<p class="mt-2 px-1 text-[13px] text-dim">The Senate site asks you to accept its terms first. If it then shows a search page, return here and tap the link again.</p>' : ''}` : ''}`;
+}
+
+function paintSheet() {
+  const page = sheetStack[sheetStack.length - 1];
+  $('sheet-title').textContent = page.title;
+  $('sheet-body').innerHTML = page.html;
+  $('sheet-body').scrollTop = page.scroll || 0;
+  $('sheet-back').hidden = sheetStack.length < 2;
+}
+function pushSheet(title, html) {
+  if (sheetStack.length) sheetStack[sheetStack.length - 1].scroll = $('sheet-body').scrollTop;
+  else returnFocus = document.activeElement;
+  sheetStack.push({ title, html });
+  paintSheet();
+  document.documentElement.classList.add('sheet-open');
+  for (const el of document.querySelectorAll('header, main, nav')) el.inert = true;
+  $('sheet').focus({ preventScroll: true });
+}
+function closeSheet() {
+  if (!sheetStack.length) return;
+  sheetStack = [];
+  document.documentElement.classList.remove('sheet-open');
+  for (const el of document.querySelectorAll('header, main, nav')) el.inert = false;
+  if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+}
+const showTrade = t => pushSheet(`${t.ticker} trade`, detailHtml(t));
+const showList = (title, trades) => pushSheet(title,
+  `<p class="mb-1 text-[13px] text-dim">${plural(trades.length, 'trade')}</p><ul>${trades.map(t => `<li class="border-t border-line first:border-t-0"><button type="button" data-trade="${esc(t.id)}" class="flex w-full items-center gap-3 py-3 text-left active:opacity-60">
+    <span class="min-w-0 flex-1"><span class="block truncate text-[16px] font-semibold">${esc(t.ticker)} · ${esc(t.politician)}</span>
+      <span class="block text-[13px] text-dim">${esc(t.amount_range)} · filed ${esc(shortDate(t.report_date))}</span></span>
+    ${badge(t.transaction, isBuy(t) ? 'green' : 'red')}</button></li>`).join('')}</ul>`);
+
+function setUpSheetDrag() {
+  const sheet = $('sheet'), top = $('sheet-top');
+  let startY = null, offset = 0;
+  top.addEventListener('pointerdown', event => {
+    if (event.target.closest('button')) return;
+    startY = event.clientY; offset = 0;
+    top.setPointerCapture(event.pointerId);
+    sheet.style.transition = 'none';
+  });
+  top.addEventListener('pointermove', event => {
+    if (startY === null) return;
+    offset = Math.max(0, event.clientY - startY);
+    sheet.style.transform = `translateY(${offset}px)`;
+  });
+  const release = () => {
+    if (startY === null) return;
+    startY = null;
+    sheet.style.transition = sheet.style.transform = '';
+    if (offset > 90) closeSheet();
+  };
+  top.addEventListener('pointerup', release);
+  top.addEventListener('pointercancel', release);
+}
+
+/* ---------------------------------------------------------------- rendering */
+
+function renderChrome() {
+  $('chips').innerHTML = CHIPS.map(c => {
+    const on = c.id === 'all' ? !state.filters.size : state.filters.has(c.id);
+    return `<button type="button" data-chip="${c.id}" aria-pressed="${on}" class="h-9 shrink-0 rounded-full px-3.5 text-[14px] font-medium ${on ? 'bg-white text-black' : 'bg-card text-white'}">${esc(c.label)}</button>`;
+  }).join('');
+  $('tabs').innerHTML = TABS.map(t => `<button type="button" data-tab="${t.id}" ${t.id === state.tab ? 'aria-current="page"' : ''} class="flex h-[52px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${t.id === state.tab ? 'text-ios-link' : 'text-dim'}">${t.icon}${t.label}</button>`).join('');
+}
+
+function renderUpdated() {
+  const text = state.updated ? `Updated ${relativeTime(state.updated)}` : state.loading ? 'Loading…' : 'Not loaded';
+  $('updated').textContent = state.error && state.updated ? `${text} · refresh failed` : text;
+}
+
+function renderView() {
+  chart?.destroy();
+  chart = null;
+  groups = new Map();
+  const view = $('view');
+  if (!state.updated) {
+    view.innerHTML = state.error ? empty('Trades could not be loaded', state.error) : empty('Loading trades…', '');
+    return;
+  }
+  const trades = visibleTrades();
+  if (!trades.length) {
+    view.innerHTML = state.trades.length ? empty('No matching trades', 'Try a different search or clear the filters.') : empty('No trades yet', 'New filings will appear here.');
+    return;
+  }
+  view.innerHTML = TABS.find(t => t.id === state.tab).render(trades);
+  if (state.tab === 'sectors') drawSectorChart(trades);
+}
+
+async function load() {
+  if (state.loading) return;
+  state.loading = true;
+  $('refresh').firstElementChild.classList.add('spin');
+  renderUpdated();
+  try {
+    const response = await fetch('trades.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`The server answered with status ${response.status}.`);
+    const data = await response.json();
+    const changed = data.last_updated !== state.updated;
+    Object.assign(state, { trades: data.trades, notices: data.notices || [], updated: data.last_updated, error: null, loadedAt: Date.now() });
+    state.byId = new Map(data.trades.map(t => [t.id, t]));
+    $('sample').hidden = !data.is_mock;
+    if (changed) renderView();
+  } catch (error) {
+    state.error = location.protocol === 'file:'
+      ? 'Open this page through a web server: run "python3 -m http.server -d docs" and visit localhost:8000.'
+      : navigator.onLine ? error.message : 'You appear to be offline.';
+    if (!state.updated) renderView();
+  } finally {
+    state.loading = false;
+    $('refresh').firstElementChild.classList.remove('spin');
+    renderUpdated();
+  }
+}
+
+/* ------------------------------------------------------------------- events */
+
+$('chips').addEventListener('click', event => {
+  const id = event.target.closest('[data-chip]')?.dataset.chip;
+  if (!id) return;
+  const chip = CHIPS.find(c => c.id === id);
+  if (id === 'all') state.filters.clear();
+  else if (!state.filters.delete(id)) {
+    state.filters.add(id);
+    state.filters.delete(chip.excludes);
+  }
+  const left = $('chips').scrollLeft;
+  renderChrome();
+  $('chips').scrollLeft = left;
+  $('chips').querySelector(`[data-chip="${id}"]`).focus({ preventScroll: true });
+  state.scroll = {};
+  renderView();
+  window.scrollTo(0, 0);
+});
+
+$('tabs').addEventListener('click', event => {
+  const id = event.target.closest('[data-tab]')?.dataset.tab;
+  if (!id) return;
+  if (id === state.tab) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  state.scroll[state.tab] = window.scrollY;
+  state.tab = id;
+  renderChrome();
+  $('tabs').querySelector(`[data-tab="${id}"]`).focus({ preventScroll: true });
+  renderView();
+  window.scrollTo(0, state.scroll[id] || 0);
+});
+
+let searchTimer;
+$('search').addEventListener('input', event => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    state.query = event.target.value;
+    state.scroll = {};
+    renderView();
+    window.scrollTo(0, 0);
+  }, 120);
+});
+$('search').addEventListener('keydown', event => { if (event.key === 'Enter') event.target.blur(); });
+
+document.addEventListener('click', event => {
+  const tradeId = event.target.closest('[data-trade]')?.dataset.trade;
+  const groupKey = event.target.closest('[data-group]')?.dataset.group;
+  if (event.target.closest('#notices')) showNotices();
+  else if (tradeId && state.byId.has(tradeId)) showTrade(state.byId.get(tradeId));
+  else if (groupKey && groups.has(groupKey)) { const g = groups.get(groupKey); showList(g.title, g.trades); }
+});
+
+$('refresh').addEventListener('click', load);
+$('scrim').addEventListener('click', closeSheet);
+$('sheet-close').addEventListener('click', closeSheet);
+$('sheet-back').addEventListener('click', () => { sheetStack.pop(); paintSheet(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSheet(); });
+
+// A Home Screen app is resumed rather than reloaded, so refresh when it returns.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  renderUpdated();
+  if (Date.now() - state.loadedAt > 5 * 60000) load();
+});
+setInterval(renderUpdated, 60000);
+
+setUpSheetDrag();
+renderChrome();
+renderView();
+// Chart.js is deferred, so wait for it before the first load.
+document.addEventListener('DOMContentLoaded', load);
+</script>
+</body>
+</html>
